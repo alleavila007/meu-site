@@ -1,0 +1,610 @@
+/* SEFF - CSS do Perfil do Usuário */
+
+.profile-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Banner */
+.profile-banner {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    border: 2px solid var(--border);
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 10, 15, 0.3) 0%,
+        rgba(10, 10, 15, 0.6) 60%,
+        rgba(10, 10, 15, 0.95) 100%
+    );
+}
+
+/* Efeitos de Glow no Banner */
+.banner-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.glow-neon_red {
+    box-shadow: inset 0 0 50px rgba(255, 0, 64, 0.5), 0 0 30px rgba(255, 0, 64, 0.3);
+    animation: glowPulseRed 3s infinite;
+}
+
+.glow-neon_blue {
+    box-shadow: inset 0 0 50px rgba(0, 128, 255, 0.5), 0 0 30px rgba(0, 128, 255, 0.3);
+    animation: glowPulseBlue 3s infinite;
+}
+
+.glow-neon_green {
+    box-shadow: inset 0 0 50px rgba(0, 255, 102, 0.5), 0 0 30px rgba(0, 255, 102, 0.3);
+    animation: glowPulseGreen 3s infinite;
+}
+
+.glow-neon_purple {
+    box-shadow: inset 0 0 50px rgba(170, 0, 255, 0.5), 0 0 30px rgba(170, 0, 255, 0.3);
+    animation: glowPulsePurple 3s infinite;
+}
+
+.glow-neon_gold {
+    box-shadow: inset 0 0 50px rgba(255, 204, 0, 0.5), 0 0 30px rgba(255, 204, 0, 0.3);
+    animation: glowPulseGold 3s infinite;
+}
+
+@keyframes glowPulseRed {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes glowPulseBlue {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes glowPulseGreen {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes glowPulsePurple {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes glowPulseGold {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Avatar */
+.profile-avatar-container {
+    position: absolute;
+    bottom: -50px;
+    left: 3rem;
+    z-index: 10;
+}
+
+.avatar-frame {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 20px;
+    padding: 4px;
+    background: var(--card);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.frame-user {
+    border: 3px solid var(--user-green);
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+}
+
+.frame-admin {
+    border: 3px solid var(--admin-red);
+    box-shadow: 0 0 20px rgba(255, 0, 64, 0.4);
+    animation: borderPulseAdmin 2s infinite;
+}
+
+.frame-master {
+    border: 3px solid linear-gradient(45deg, var(--admin-red), var(--admin-blue));
+    box-shadow: 0 0 30px rgba(255, 0, 64, 0.6), 0 0 30px rgba(0, 128, 255, 0.4);
+    animation: borderPulseMaster 2s infinite;
+}
+
+@keyframes borderPulseAdmin {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 64, 0.4); }
+    50% { box-shadow: 0 0 30px rgba(255, 0, 64, 0.8); }
+}
+
+@keyframes borderPulseMaster {
+    0%, 100% { box-shadow: 0 0 30px rgba(255, 0, 64, 0.6), 0 0 30px rgba(0, 128, 255, 0.4); }
+    50% { box-shadow: 0 0 40px rgba(255, 0, 64, 0.9), 0 0 40px rgba(0, 128, 255, 0.7); }
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.crown-icon {
+    position: absolute;
+    top: -15px;
+    right: -10px;
+    font-size: 2rem;
+    filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.8));
+    animation: float 2s ease-in-out infinite;
+}
+
+.edit-avatar-btn {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: var(--primary);
+    color: var(--dark);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 240, 255, 0.5);
+    transition: all 0.3s;
+}
+
+.edit-avatar-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.8);
+}
+
+/* Patente - Top Right */
+.profile-patente {
+    position: absolute;
+    z-index: 10;
+}
+
+.top-right {
+    top: 2rem;
+    right: 2rem;
+}
+
+.patente-badge {
+    position: relative;
+    background: rgba(10, 10, 15, 0.9);
+    border: 2px solid;
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.patente-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.patente-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.patente-glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 16px;
+    opacity: 0.5;
+    z-index: -1;
+    filter: blur(10px);
+}
+
+/* Cores das patentes */
+.rank-starter { border-color: #888; color: #aaa; }
+.rank-starter .patente-glow { background: rgba(170, 170, 170, 0.3); }
+
+.rank-neon { border-color: var(--neon-blue); color: var(--neon-blue); }
+.rank-neon .patente-glow { background: rgba(0, 240, 255, 0.3); }
+
+.rank-shadow { border-color: #666; color: #888; }
+.rank-shadow .patente-glow { background: rgba(136, 136, 136, 0.3); }
+
+.rank-dominator { border-color: var(--accent); color: var(--accent); }
+.rank-dominator .patente-glow { background: rgba(255, 204, 0, 0.3); }
+
+.rank-elite-force { border-color: #ff6600; color: #ff6600; }
+.rank-elite-force .patente-glow { background: rgba(255, 102, 0, 0.3); }
+
+.rank-legend { border-color: #00ff88; color: #00ff88; }
+.rank-legend .patente-glow { background: rgba(0, 255, 136, 0.3); }
+
+.rank-infinity { border-color: var(--neon-purple); color: var(--neon-purple); }
+.rank-infinity .patente-glow { background: rgba(170, 0, 255, 0.3); }
+
+/* Estrelas - Bottom Right */
+.profile-stars {
+    position: absolute;
+    z-index: 10;
+}
+
+.bottom-right {
+    bottom: 2rem;
+    right: 2rem;
+}
+
+.stars-container {
+    position: relative;
+    background: rgba(10, 10, 15, 0.9);
+    border: 2px solid;
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    min-width: 120px;
+}
+
+.stars-admin-glow {
+    border-color: var(--admin-red);
+    box-shadow: 0 0 20px rgba(255, 0, 64, 0.4);
+    animation: starsPulseAdmin 2s infinite;
+}
+
+.stars-user-glow {
+    border-color: var(--user-green);
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+    animation: starsPulseUser 2s infinite;
+}
+
+@keyframes starsPulseAdmin {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 64, 0.4); border-color: var(--admin-red); }
+    50% { box-shadow: 0 0 30px rgba(0, 128, 255, 0.6); border-color: var(--admin-blue); }
+}
+
+@keyframes starsPulseUser {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 102, 0.4); border-color: var(--user-green); }
+    50% { box-shadow: 0 0 30px rgba(255, 221, 0, 0.6); border-color: var(--user-yellow); }
+}
+
+.stars-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.stars-count {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+.stars-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+}
+
+/* Efeitos de estrela no banner */
+.star-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star-effect::before,
+.star-effect::after {
+    content: '⭐';
+    position: absolute;
+    font-size: 1rem;
+    animation: starFloat 4s infinite;
+}
+
+.star-effect::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.star-effect::after {
+    top: 60%;
+    right: 15%;
+    animation-delay: 2s;
+}
+
+@keyframes starFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+    50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+}
+
+.effect-gold .stars-icon { filter: drop-shadow(0 0 10px gold); }
+.effect-silver .stars-icon { filter: drop-shadow(0 0 10px silver); }
+.effect-red .stars-icon { filter: drop-shadow(0 0 10px red); }
+.effect-blue .stars-icon { filter: drop-shadow(0 0 10px cyan); }
+.effect-green .stars-icon { filter: drop-shadow(0 0 10px lime); }
+.effect-purple .stars-icon { filter: drop-shadow(0 0 10px purple); }
+
+/* Info do Perfil */
+.profile-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    padding-left: 200px;
+    z-index: 5;
+}
+
+.profile-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.profile-username {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.profile-bio {
+    color: var(--text);
+    font-size: 0.95rem;
+    max-width: 600px;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    background: rgba(10, 10, 15, 0.6);
+    padding: 0.8rem;
+    border-radius: 12px;
+    border-left: 3px solid var(--primary);
+}
+
+.role-badge {
+    font-size: 0.6rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+}
+
+.role-badge.master {
+    background: linear-gradient(135deg, var(--admin-red), var(--admin-blue));
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 0, 64, 0.5);
+}
+
+.role-badge.admin {
+    background: var(--admin-red);
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 0, 64, 0.4);
+}
+
+.profile-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+/* Background do Perfil */
+.profile-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Ações */
+.profile-actions {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+    padding-left: 200px;
+}
+
+/* Posts */
+.profile-posts {
+    margin-top: 2rem;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-shadow: var(--neon-glow);
+}
+
+.title-icon {
+    font-size: 1.5rem;
+}
+
+.post-count {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.profile-post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.profile-post-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.post-image-wrapper {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.post-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.profile-post-card:hover .post-thumb {
+    transform: scale(1.05);
+}
+
+.post-type-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(10, 10, 15, 0.8);
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    font-size: 1.2rem;
+}
+
+.post-text-preview {
+    padding: 1.5rem;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+}
+
+.post-text-preview p {
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.post-meta {
+    padding: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.no-posts {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+}
+
+.no-posts-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-banner {
+        height: 250px;
+    }
+    .profile-avatar-container {
+        width: 100px;
+        height: 100px;
+        bottom: -30px;
+        left: 1.5rem;
+    }
+    .profile-info {
+        padding-left: 1.5rem;
+        padding-bottom: 1rem;
+    }
+    .profile-name {
+        font-size: 1.3rem;
+    }
+    .profile-stats {
+        gap: 1rem;
+    }
+    .profile-actions {
+        padding-left: 0;
+        flex-wrap: wrap;
+    }
+    .posts-grid {
+        grid-template-columns: 1fr;
+    }
+    .patente-badge,
+    .stars-container {
+        padding: 0.6rem 1rem;
+        min-width: auto;
+    }
+    .patente-icon,
+    .stars-icon {
+        font-size: 1.5rem;
+    }
+}

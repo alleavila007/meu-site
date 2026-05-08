@@ -1,0 +1,956 @@
+/* SEFF - CSS do Perfil do Usuário */
+
+/* =========================================
+   VARIÁVEIS DE CORES (Sistema do Admin)
+========================================= */
+
+:root {
+    /* Cores base do tema */
+    --primary: #00bfff;
+    --primary-rgb: 0, 191, 255;
+    --accent: #ffcc00;
+    --accent-rgb: 255, 204, 0;
+    --secondary: #ff0055;
+    --secondary-rgb: 255, 0, 85;
+
+    /* Cores do quadrado neon - gerenciadas pelo admin */
+    --neon-color: #00ffff;
+    --neon-glow-1: #40ff22;
+    --neon-glow-2: #30ff1f;
+    --neon-glow-3: #20ff1b;
+    --neon-glow-4: #10ff18;
+
+    /* Cores do tema escuro */
+    --bg: #0a0a0f;
+    --card: #0f0f1a;
+    --text: #e0e0e0;
+    --text-muted: #888899;
+    --border: rgba(255,255,255,.1);
+}
+
+/* Temas de cor do admin */
+.theme-neon-blue {
+    --neon-color: #00ffff;
+    --neon-glow-1: #00bfff;
+    --neon-glow-2: #0099ff;
+    --neon-glow-3: #0077ff;
+    --neon-glow-4: #0055ff;
+    --primary: #00bfff;
+    --primary-rgb: 0, 191, 255;
+}
+
+.theme-neon-red {
+    --neon-color: #ff0055;
+    --neon-glow-1: #ff004c;
+    --neon-glow-2: #ff1a66;
+    --neon-glow-3: #ff3377;
+    --neon-glow-4: #ff4d88;
+    --primary: #ff0055;
+    --primary-rgb: 255, 0, 85;
+}
+
+.theme-neon-green {
+    --neon-color: #00ff88;
+    --neon-glow-1: #00ff77;
+    --neon-glow-2: #1aff88;
+    --neon-glow-3: #33ff99;
+    --neon-glow-4: #4dffaa;
+    --primary: #00ff88;
+    --primary-rgb: 0, 255, 136;
+}
+
+.theme-neon-purple {
+    --neon-color: #aa00ff;
+    --neon-glow-1: #bb33ff;
+    --neon-glow-2: #cc66ff;
+    --neon-glow-3: #dd99ff;
+    --neon-glow-4: #eebbff;
+    --primary: #aa00ff;
+    --primary-rgb: 170, 0, 255;
+}
+
+.theme-neon-gold {
+    --neon-color: #ffcc00;
+    --neon-glow-1: #ffdd33;
+    --neon-glow-2: #ffee66;
+    --neon-glow-3: #ffff99;
+    --neon-glow-4: #ffffbb;
+    --primary: #ffcc00;
+    --primary-rgb: 255, 204, 0;
+}
+
+/* =========================================
+   ESTRUTURA PRINCIPAL
+========================================= */
+
+.profile-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* =========================================
+   BANNER COM QUADRADO NEON ANIMADO
+========================================= */
+
+.profile-banner {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    background: var(--bg);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+    border: 2px solid var(--border);
+    isolation: isolate;
+}
+
+/* OVERLAY */
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(
+        to bottom,
+        rgba(10,10,15,.3) 0%,
+        rgba(10,10,15,.6) 50%,
+        rgba(10,10,15,.95) 100%
+    );
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* =========================================
+   EFEITO QUADRADO NEON ANIMADO
+   (Substitui o gradiente antigo)
+========================================= */
+
+.banner-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Container do quadrado neon */
+.neon-square {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+/* Barras do quadrado */
+.neon-bar {
+    position: absolute;
+    background: var(--neon-color);
+    border-radius: 4px;
+    box-shadow: 
+        0 0 4px var(--neon-glow-2),
+        0 0 8px var(--neon-glow-3),
+        0 0 16px var(--neon-glow-4),
+        0 0 32px rgba(var(--primary-rgb), .3);
+    will-change: height, width, top, left;
+}
+
+/* Barra esquerda */
+.neon-bar-left {
+    width: 4px;
+    height: 0;
+    top: 196px;
+    left: 0;
+    animation: drawLeft 3s linear infinite;
+}
+
+/* Barra topo */
+.neon-bar-top {
+    width: 0;
+    height: 4px;
+    top: 0;
+    left: 0;
+    animation: drawTop 3s linear infinite;
+}
+
+/* Barra direita */
+.neon-bar-right {
+    width: 4px;
+    height: 0;
+    top: 0;
+    left: 196px;
+    animation: drawRight 3s linear infinite;
+}
+
+/* Barra base */
+.neon-bar-bottom {
+    width: 0;
+    height: 4px;
+    top: 196px;
+    left: 196px;
+    animation: drawBottom 3s linear infinite;
+}
+
+/* Keyframes do quadrado */
+
+@keyframes drawLeft {
+    0%   { height: 0; top: 196px; }
+    20%  { height: 200px; top: 0; }
+    40%  { height: 0; top: 0; }
+    100% { height: 0; top: 0; }
+}
+
+@keyframes drawTop {
+    0%, 20%  { width: 0; left: 0; }
+    40%      { width: 200px; left: 0; }
+    60%      { width: 0; left: 200px; }
+    100%     { width: 0; left: 200px; }
+}
+
+@keyframes drawRight {
+    0%, 40%  { height: 0; top: 0; }
+    60%      { height: 200px; top: 0; }
+    80%      { height: 0; top: 200px; }
+    100%     { height: 0; top: 200px; }
+}
+
+@keyframes drawBottom {
+    0%, 60%  { width: 0; left: 200px; }
+    80%      { width: 200px; left: 0; }
+    100%     { width: 0; left: 0; }
+}
+
+/* Múltiplos quadrados em camadas */
+.neon-square-2 {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.neon-square-2 .neon-bar-left {
+    animation-delay: -0.75s;
+    --orbit-radius: 70px;
+}
+
+.neon-square-2 .neon-bar-top {
+    animation-delay: -0.75s;
+}
+
+.neon-square-2 .neon-bar-right {
+    animation-delay: -0.75s;
+}
+
+.neon-square-2 .neon-bar-bottom {
+    animation-delay: -0.75s;
+}
+
+/* Ajuste de tamanho para o quadrado 2 */
+.neon-square-2 .neon-bar-left {
+    top: 136px;
+}
+.neon-square-2 .neon-bar-top {
+    left: 0;
+}
+.neon-square-2 .neon-bar-right {
+    left: 136px;
+}
+.neon-square-2 .neon-bar-bottom {
+    top: 136px;
+    left: 136px;
+}
+
+/* Keyframes ajustados para 140px */
+.neon-square-2 .neon-bar-left {
+    animation: drawLeft2 3s linear infinite;
+    animation-delay: -0.75s;
+}
+.neon-square-2 .neon-bar-top {
+    animation: drawTop2 3s linear infinite;
+    animation-delay: -0.75s;
+}
+.neon-square-2 .neon-bar-right {
+    animation: drawRight2 3s linear infinite;
+    animation-delay: -0.75s;
+}
+.neon-square-2 .neon-bar-bottom {
+    animation: drawBottom2 3s linear infinite;
+    animation-delay: -0.75s;
+}
+
+@keyframes drawLeft2 {
+    0%   { height: 0; top: 136px; }
+    20%  { height: 140px; top: 0; }
+    40%  { height: 0; top: 0; }
+    100% { height: 0; top: 0; }
+}
+
+@keyframes drawTop2 {
+    0%, 20%  { width: 0; left: 0; }
+    40%      { width: 140px; left: 0; }
+    60%      { width: 0; left: 140px; }
+    100%     { width: 0; left: 140px; }
+}
+
+@keyframes drawRight2 {
+    0%, 40%  { height: 0; top: 0; }
+    60%      { height: 140px; top: 0; }
+    80%      { height: 0; top: 140px; }
+    100%     { height: 0; top: 140px; }
+}
+
+@keyframes drawBottom2 {
+    0%, 60%  { width: 0; left: 140px; }
+    80%      { width: 140px; left: 0; }
+    100%     { width: 0; left: 0; }
+}
+
+/* Glow de fundo do quadrado */
+.banner-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(var(--primary-rgb), .08) 0%, transparent 60%);
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: .5; }
+    50% { opacity: 1; }
+}
+
+/* =========================================
+   PARTÍCULAS ESTRELAS (mantido + melhorado)
+========================================= */
+
+.profile-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1px),
+        radial-gradient(circle, rgba(var(--primary-rgb),.6) 1.5px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,255,255,.5) 1px, transparent 1px),
+        radial-gradient(circle, rgba(var(--accent-rgb),.4) 2px, transparent 2px);
+    background-size:
+        100px 100px,
+        160px 160px,
+        220px 220px,
+        280px 280px;
+    background-position:
+        0 0,
+        40px 60px,
+        120px 20px,
+        80px 100px;
+    animation: starsMove 20s linear infinite;
+    opacity: .6;
+}
+
+@keyframes starsMove {
+    0% {
+        transform: translateY(0) translateX(0);
+    }
+    33% {
+        transform: translateY(-15px) translateX(8px);
+    }
+    66% {
+        transform: translateY(-8px) translateX(-5px);
+    }
+    100% {
+        transform: translateY(0) translateX(0);
+    }
+}
+
+/* =========================================
+   AVATAR
+========================================= */
+
+.profile-avatar-container {
+    position: absolute;
+    bottom: 20px;
+    left: 2rem;
+    z-index: 20;
+}
+
+.avatar-frame {
+    position: relative;
+    width: 135px;
+    height: 135px;
+    border-radius: 20px;
+    padding: 4px;
+    background: var(--card);
+    transition: .3s;
+}
+
+.avatar-frame:hover {
+    transform: scale(1.04);
+}
+
+.frame-user {
+    border: 3px solid #00ff88;
+    box-shadow:
+        0 0 15px rgba(0,255,136,.6),
+        0 0 35px rgba(0,255,136,.35);
+}
+
+.frame-admin {
+    border: 3px solid #ff004c;
+    animation: adminPulse 2s infinite;
+}
+
+.frame-master {
+    border: 3px solid #00bfff;
+    animation: masterPulse 6s infinite;
+}
+
+@keyframes adminPulse {
+    0%,100% {
+        box-shadow:
+            0 0 15px rgba(255,0,76,.5),
+            0 0 30px rgba(255,0,76,.3);
+    }
+    50% {
+        box-shadow:
+            0 0 30px rgba(255,0,76,1),
+            0 0 50px rgba(255,0,76,.8);
+    }
+}
+
+@keyframes masterPulse {
+    0%,100% {
+        box-shadow:
+            0 0 20px rgba(0,191,255,.6),
+            0 0 30px rgba(255,0,90,.4);
+    }
+    50% {
+        box-shadow:
+            0 0 40px rgba(0,191,255,1),
+            0 0 60px rgba(255,0,90,.8);
+    }
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+/* COROA */
+
+.crown-icon {
+    position: absolute;
+    top: -12px;
+    right: -10px;
+    font-size: 1.8rem;
+    animation: crownFloat 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 10px gold);
+}
+
+@keyframes crownFloat {
+    0%,100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* BOTÃO AVATAR */
+
+.edit-avatar-btn {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #00d9ff;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 0 15px rgba(0,217,255,.8);
+    transition: .3s;
+}
+
+.edit-avatar-btn:hover {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   PATENTE
+========================================= */
+
+.profile-patente {
+    position: absolute;
+    z-index: 15;
+}
+
+.top-right {
+    top: 1rem;
+    right: 1rem;
+}
+
+.patente-badge {
+    position: relative;
+    background: rgba(10,10,15,.85);
+    border: 2px solid rgba(255,255,255,.15);
+    border-radius: 14px;
+    padding: .7rem 1rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    animation: patentePulse 2s infinite ease-in-out;
+}
+
+@keyframes patentePulse {
+    0%,100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+.patente-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: .2rem;
+}
+
+.patente-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.patente-glow {
+    position: absolute;
+    inset: -2px;
+    border-radius: 14px;
+    filter: blur(10px);
+    z-index: -1;
+    opacity: .8;
+}
+
+/* =========================================
+   ESTRELAS
+========================================= */
+
+.profile-stars {
+    position: absolute;
+    z-index: 15;
+}
+
+.bottom-right {
+    bottom: 1rem;
+    right: 1rem;
+}
+
+.stars-container {
+    position: relative;
+    background: rgba(10,10,15,.88);
+    border: 2px solid rgba(255,255,255,.1);
+    border-radius: 14px;
+    padding: .6rem .9rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    min-width: 85px;
+    overflow: hidden;
+}
+
+.stars-container::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(
+        transparent,
+        rgba(255,255,255,.7),
+        transparent
+    );
+    animation: starsRotate 3s linear infinite;
+}
+
+.stars-container::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 12px;
+    background: rgba(10,10,15,.92);
+}
+
+.stars-container * {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes starsRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.stars-admin-glow {
+    box-shadow:
+        0 0 20px rgba(255,0,76,.6),
+        0 0 35px rgba(0,191,255,.4);
+}
+
+.stars-user-glow {
+    box-shadow:
+        0 0 20px rgba(0,255,120,.5),
+        0 0 30px rgba(255,220,0,.4);
+}
+
+.stars-icon {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: .1rem;
+    animation: starFloat 2s infinite ease-in-out;
+}
+
+@keyframes starFloat {
+    0%,100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.stars-count {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(255,204,0,.8);
+}
+
+.stars-label {
+    font-size: .5rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-top: .1rem;
+}
+
+/* =========================================
+   INFO PERFIL
+========================================= */
+
+.profile-info {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    padding-left: 185px;
+    z-index: 10;
+}
+
+.profile-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.7rem;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(var(--primary-rgb),.6);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: .3rem;
+}
+
+.profile-username {
+    color: var(--text-muted);
+    font-size: .95rem;
+    margin-bottom: .4rem;
+}
+
+.profile-bio {
+    color: var(--text);
+    font-size: .9rem;
+    max-width: 550px;
+    line-height: 1.4;
+    margin-bottom: .8rem;
+    background: rgba(10,10,15,.55);
+    padding: .7rem;
+    border-radius: 12px;
+    border-left: 3px solid var(--primary);
+    backdrop-filter: blur(6px);
+}
+
+/* =========================================
+   STATS
+========================================= */
+
+.profile-stats {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    color: var(--primary);
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(var(--primary-rgb),.5);
+}
+
+.stat-label {
+    font-size: .7rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   AÇÕES
+========================================= */
+
+.profile-actions {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+    padding-left: 185px;
+}
+
+/* =========================================
+   POSTS
+========================================= */
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    align-items: start;
+}
+
+.profile-post-card {
+    position: relative;
+    background: rgba(15,15,25,.85);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .35s;
+    backdrop-filter: blur(10px);
+    height: auto;
+}
+
+.profile-post-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--primary);
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.5),
+        0 0 25px rgba(var(--primary-rgb),.25);
+}
+
+.post-image-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.post-thumb {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.post-text-preview {
+    padding: 1rem;
+    min-height: 150px;
+}
+
+.post-meta {
+    padding: .8rem 1rem;
+}
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+
+@media (max-width: 768px) {
+
+    .profile-main {
+        padding: 1rem;
+    }
+
+    .profile-banner {
+        height: 280px;
+    }
+
+    /* Quadrado neon responsivo */
+    .neon-square {
+        width: 140px;
+        height: 140px;
+    }
+
+    .neon-bar-left { top: 136px; }
+    .neon-bar-right { left: 136px; }
+    .neon-bar-bottom { top: 136px; left: 136px; }
+
+    @keyframes drawLeft {
+        0%   { height: 0; top: 136px; }
+        20%  { height: 140px; top: 0; }
+        40%  { height: 0; top: 0; }
+        100% { height: 0; top: 0; }
+    }
+
+    @keyframes drawTop {
+        0%, 20%  { width: 0; left: 0; }
+        40%      { width: 140px; left: 0; }
+        60%      { width: 0; left: 140px; }
+        100%     { width: 0; left: 140px; }
+    }
+
+    @keyframes drawRight {
+        0%, 40%  { height: 0; top: 0; }
+        60%      { height: 140px; top: 0; }
+        80%      { height: 0; top: 140px; }
+        100%     { height: 0; top: 140px; }
+    }
+
+    @keyframes drawBottom {
+        0%, 60%  { width: 0; left: 140px; }
+        80%      { width: 140px; left: 0; }
+        100%     { width: 0; left: 0; }
+    }
+
+    .neon-square-2 {
+        width: 100px;
+        height: 100px;
+    }
+
+    .neon-square-2 .neon-bar-left { top: 96px; animation-name: drawLeft3; }
+    .neon-square-2 .neon-bar-right { left: 96px; animation-name: drawRight3; }
+    .neon-square-2 .neon-bar-bottom { top: 96px; left: 96px; animation-name: drawBottom3; }
+
+    @keyframes drawLeft3 {
+        0%   { height: 0; top: 96px; }
+        20%  { height: 100px; top: 0; }
+        40%  { height: 0; top: 0; }
+        100% { height: 0; top: 0; }
+    }
+
+    @keyframes drawRight3 {
+        0%, 40%  { height: 0; top: 0; }
+        60%      { height: 100px; top: 0; }
+        80%      { height: 0; top: 100px; }
+        100%     { height: 0; top: 100px; }
+    }
+
+    @keyframes drawBottom3 {
+        0%, 60%  { width: 0; left: 100px; }
+        80%      { width: 100px; left: 0; }
+        100%     { width: 0; left: 0; }
+    }
+
+    .profile-avatar-container {
+        bottom: 15px;
+        left: 1rem;
+    }
+
+    .avatar-frame {
+        width: 95px;
+        height: 95px;
+    }
+
+    .profile-info {
+        bottom: 10px;
+        padding: 1rem;
+        padding-left: 120px;
+    }
+
+    .profile-name {
+        font-size: 1.1rem;
+        flex-wrap: wrap;
+    }
+
+    .profile-bio {
+        font-size: .8rem;
+        max-width: 100%;
+    }
+
+    .profile-stats {
+        gap: .7rem;
+        flex-wrap: wrap;
+    }
+
+    .stat-value {
+        font-size: 1rem;
+    }
+
+    .profile-actions {
+        padding-left: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .profile-patente {
+        top: .5rem;
+        right: .5rem;
+        transform: scale(.75);
+    }
+
+    .profile-stars {
+        bottom: .5rem;
+        right: .5rem;
+        transform: scale(.75);
+    }
+
+    .posts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablet ajustes */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .neon-square {
+        width: 170px;
+        height: 170px;
+    }
+
+    .neon-bar-left { top: 166px; }
+    .neon-bar-right { left: 166px; }
+    .neon-bar-bottom { top: 166px; left: 166px; }
+
+    @keyframes drawLeft {
+        0%   { height: 0; top: 166px; }
+        20%  { height: 170px; top: 0; }
+        40%  { height: 0; top: 0; }
+        100% { height: 0; top: 0; }
+    }
+
+    @keyframes drawTop {
+        0%, 20%  { width: 0; left: 0; }
+        40%      { width: 170px; left: 0; }
+        60%      { width: 0; left: 170px; }
+        100%     { width: 0; left: 170px; }
+    }
+
+    @keyframes drawRight {
+        0%, 40%  { height: 0; top: 0; }
+        60%      { height: 170px; top: 0; }
+        80%      { height: 0; top: 170px; }
+        100%     { height: 0; top: 170px; }
+    }
+
+    @keyframes drawBottom {
+        0%, 60%  { width: 0; left: 170px; }
+        80%      { width: 170px; left: 0; }
+        100%     { width: 0; left: 0; }
+    }
+}
